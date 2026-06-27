@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ mobileOpen: false }">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sethu — Web Designer for Local Businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.14.1/cdn.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Syne', 'sans-serif'] },
+          colors: {
+            brand: { DEFAULT: '#6c63ff', light: '#9d97ff', dark: '#4a42d4' },
+            surface: '#111218',
+            card: '#16181f',
+            border: '#23263a',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-white font-sans antialiased overflow-x-hidden">
+
+  <!-- NAV -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="#" class="font-display text-xl font-800 tracking-tight">
+        <span class="text-brand">S</span>ethu<span class="text-brand">.</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-white/70">
+        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+        <li><a href="#work" class="hover:text-white transition-colors">Work</a></li>
+        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+        <li><a href="#testimonials" class="hover:text-white transition-colors">Reviews</a></li>
+        <li><a href="#contact" class="btn-primary text-white px-5 py-2 rounded-full text-sm">Let's Talk</a></li>
+      </ul>
+      <button @click="mobileOpen = !mobileOpen" class="md:hidden w-9 h-9 flex flex-col justify-center gap-1.5 group">
+        <span :class="mobileOpen ? 'rotate-45 translate-y-2.5 bg-brand' : 'bg-white'" class="block h-0.5 w-full transition-all duration-300"></span>
+        <span :class="mobileOpen ? 'opacity-0' : 'bg-white'" class="block h-0.5 w-full transition-all duration-300"></span>
+        <span :class="mobileOpen ? '-rotate-45 -translate-y-2.5 bg-brand' : 'bg-white'" class="block h-0.5 w-full transition-all duration-300"></span>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div x-show="mobileOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="md:hidden bg-card border-t border-border px-6 py-6 flex flex-col gap-5 text-sm font-medium">
+      <a href="#services" @click="mobileOpen=false" class="text-white/70 hover:text-white">Services</a>
+      <a href="#work" @click="mobileOpen=false" class="text-white/70 hover:text-white">Work</a>
+      <a href="#about" @click="mobileOpen=false" class="text-white/70 hover:text-white">About</a>
+      <a href="#testimonials" @click="mobileOpen=false" class="text-white/70 hover:text-white">Reviews</a>
+      <a href="#contact" @click="mobileOpen=false" class="btn-primary text-white px-5 py-2.5 rounded-full text-center">Let's Talk</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="min-h-screen flex items-center relative overflow-hidden pt-24">
+    <div class="hero-glow"></div>
+    <div class="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div id="hero-badge" class="inline-flex items-center gap-2 bg-brand/10 border border-brand/30 text-brand text-xs font-semibold px-4 py-2 rounded-full mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span>
+          Available for new projects
+        </div>
+        <h1 id="hero-title" class="font-display text-5xl lg:text-7xl font-800 leading-[1.05] tracking-tight mb-6">
+          I build websites<br />
+          <span class="gradient-text">local businesses</span><br />
+          actually need.
+        </h1>
+        <p id="hero-desc" class="text-white/60 text-lg leading-relaxed max-w-lg mb-10">
+          I design and develop fast, modern, conversion-focused websites for restaurants, salons, clinics, and shops — helping them get found online and win more customers.
+        </p>
+        <div id="hero-cta" class="flex flex-wrap gap-4">
+          <a href="#work" class="btn-primary text-white font-semibold px-7 py-3.5 rounded-full">View My Work</a>
+          <a href="#contact" class="border border-border text-white/80 hover:text-white hover:border-white/40 font-semibold px-7 py-3.5 rounded-full transition-all">Get a Free Quote</a>
+        </div>
+        <div id="hero-stats" class="flex gap-10 mt-14 pt-10 border-t border-border">
+          <div>
+            <div class="text-3xl font-display font-800 text-white">12+</div>
+            <div class="text-white/50 text-sm mt-1">Projects Delivered</div>
+          </div>
+          <div>
+            <div class="text-3xl font-display font-800 text-white">100%</div>
+            <div class="text-white/50 text-sm mt-1">Client Satisfaction</div>
+          </div>
+          <div>
+            <div class="text-3xl font-display font-800 text-white">3 days</div>
+            <div class="text-white/50 text-sm mt-1">Avg. Turnaround</div>
+          </div>
+        </div>
+      </div>
+      <div id="hero-visual" class="hidden lg:block relative">
+        <div class="browser-mockup">
+          <div class="browser-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <div class="url-bar">zenithauto.com</div>
+          </div>
+          <div class="browser-body">
+            <div class="mock-hero-section">
+              <div class="mock-nav"></div>
+              <div class="mock-hero-content">
+                <div class="mock-tag"></div>
+                <div class="mock-h1 wide"></div>
+                <div class="mock-h1 medium"></div>
+                <div class="mock-p"></div>
+                <div class="mock-p short"></div>
+                <div class="mock-btns">
+                  <div class="mock-btn primary"></div>
+                  <div class="mock-btn outline"></div>
+                </div>
+              </div>
+              <div class="mock-cards">
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card card-1">
+          <div class="fc-icon">⚡</div>
+          <div>
+            <div class="fc-title">Page Speed</div>
+            <div class="fc-value">98 / 100</div>
+          </div>
+        </div>
+        <div class="floating-card card-2">
+          <div class="fc-icon">📈</div>
+          <div>
+            <div class="fc-title">Traffic +240%</div>
+            <div class="fc-value">After launch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap border-y border-border py-4 overflow-hidden">
+    <div class="marquee-track text-white/20 text-sm font-semibold uppercase tracking-widest flex gap-12">
+      <span>Web Design</span><span class="text-brand">✦</span>
+      <span>SEO Optimization</span><span class="text-brand">✦</span>
+      <span>Mobile-First</span><span class="text-brand">✦</span>
+      <span>Conversion Focus</span><span class="text-brand">✦</span>
+      <span>Fast Delivery</span><span class="text-brand">✦</span>
+      <span>Local Business Expert</span><span class="text-brand">✦</span>
+      <span>Web Design</span><span class="text-brand">✦</span>
+      <span>SEO Optimization</span><span class="text-brand">✦</span>
+      <span>Mobile-First</span><span class="text-brand">✦</span>
+      <span>Conversion Focus</span><span class="text-brand">✦</span>
+      <span>Fast Delivery</span><span class="text-brand">✦</span>
+      <span>Local Business Expert</span><span class="text-brand">✦</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-28 max-w-7xl mx-auto px-6">
+    <div class="section-header text-center mb-20">
+      <div class="label">What I Do</div>
+      <h2 class="section-title">Everything your business<br /><span class="gradient-text">needs online</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="service-card reveal">
+        <div class="service-icon">🎨</div>
+        <h3>Custom Web Design</h3>
+        <p>Unique, on-brand websites designed from scratch — not cookie-cutter templates. Built to impress visitors and convert them into customers.</p>
+        <ul>
+          <li>Brand-aligned visuals</li>
+          <li>Desktop & mobile layouts</li>
+          <li>UI/UX best practices</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⚡</div>
+        <h3>Performance & Speed</h3>
+        <p>Fast-loading sites that score 90+ on Google PageSpeed — because slow websites lose customers and tank search rankings.</p>
+        <ul>
+          <li>Optimized images & code</li>
+          <li>Core Web Vitals passing</li>
+          <li>CDN & caching setup</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔍</div>
+        <h3>Local SEO</h3>
+        <p>Get found by people searching in your area. I set up Google Business, meta tags, structured data, and local keyword targeting.</p>
+        <ul>
+          <li>Google Business Profile</li>
+          <li>On-page SEO setup</li>
+          <li>Local schema markup</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <h3>Mobile-First Development</h3>
+        <p>Over 70% of local searches happen on phones. Every site I build looks and works perfectly on all screen sizes.</p>
+        <ul>
+          <li>Responsive layouts</li>
+          <li>Touch-optimized UI</li>
+          <li>Fast mobile load times</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛒</div>
+        <h3>E-commerce Setup</h3>
+        <p>Take your shop online with a clean, easy-to-manage store. Accept payments, manage products, and track orders from day one.</p>
+        <ul>
+          <li>Product catalog & cart</li>
+          <li>Stripe / PayPal integration</li>
+          <li>Order management</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔧</div>
+        <h3>Maintenance & Support</h3>
+        <p>I don't disappear after launch. Monthly maintenance plans keep your site secure, updated, and running smoothly.</p>
+        <ul>
+          <li>Security updates</li>
+          <li>Content changes</li>
+          <li>Uptime monitoring</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / PORTFOLIO -->
+  <section id="work" class="py-28 bg-card border-y border-border">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="section-header text-center mb-20">
+        <div class="label">Portfolio</div>
+        <h2 class="section-title">Websites I've built for<br /><span class="gradient-text">real businesses</span></h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+
+        <!-- Project 1 -->
+        <div class="project-card reveal group">
+          <div class="project-preview" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+            <div class="project-browser">
+              <div class="pb-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+              <div class="pb-content resto">
+                <div class="resto-hero">
+                  <div class="resto-nav"></div>
+                  <div class="resto-center">
+                    <div class="mock-tag sm"></div>
+                    <div class="mock-h1 wide sm"></div>
+                    <div class="mock-h1 medium sm"></div>
+                    <div class="mock-btn primary sm"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>Restaurant</span><span>Menu System</span><span>Reservations</span></div>
+            <h3>Bella Cucina Italian Restaurant</h3>
+            <p>Complete website with online menu, table reservation system, and gallery. Traffic grew 3x within the first month of launch.</p>
+            <div class="project-stats">
+              <div><span class="stat-num">+320%</span><span class="stat-label">Traffic</span></div>
+              <div><span class="stat-num">28</span><span class="stat-label">Reservations/week</span></div>
+              <div><span class="stat-num">4.9★</span><span class="stat-label">Google Rating</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card reveal group">
+          <div class="project-preview" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 50%, #1e3a5f 100%);">
+            <div class="project-browser">
+              <div class="pb-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+              <div class="pb-content salon">
+                <div class="salon-hero">
+                  <div class="salon-split left">
+                    <div class="mock-tag sm"></div>
+                    <div class="mock-h1 wide sm" style="background:#e8b4b8;opacity:0.7"></div>
+                    <div class="mock-h1 medium sm" style="background:#e8b4b8;opacity:0.5"></div>
+                    <div class="mock-p sm"></div>
+                    <div class="mock-btn primary sm" style="background:#c2185b"></div>
+                  </div>
+                  <div class="salon-split right">
+                    <div class="salon-img-placeholder"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>Beauty Salon</span><span>Booking System</span><span>SEO</span></div>
+            <h3>Lumière Beauty Studio</h3>
+            <p>Elegant salon website with online booking, service menu, and stylist profiles. Booked solid every weekend since launch.</p>
+            <div class="project-stats">
+              <div><span class="stat-num">+180%</span><span class="stat-label">Bookings</span></div>
+              <div><span class="stat-num">#1</span><span class="stat-label">Local Search</span></div>
+              <div><span class="stat-num">50+</span><span class="stat-label">Reviews</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card reveal group">
+          <div class="project-preview" style="background: linear-gradient(135deg, #0a1628 0%, #112240 50%, #1a3a5c 100%);">
+            <div class="project-browser">
+              <div class="pb-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+              <div class="pb-content clinic">
+                <div class="clinic-grid">
+                  <div class="clinic-sidebar">
+                    <div class="cs-logo"></div>
+                    <div class="cs-link"></div>
+                    <div class="cs-link"></div>
+                    <div class="cs-link"></div>
+                    <div class="cs-link"></div>
+                  </div>
+                  <div class="clinic-main">
+                    <div class="mock-tag sm"></div>
+                    <div class="mock-h1 wide sm" style="background:#4fc3f7;opacity:0.6"></div>
+                    <div class="mock-p sm"></div>
+                    <div class="cm-cards">
+                      <div class="cm-card"></div>
+                      <div class="cm-card"></div>
+                      <div class="cm-card"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>Medical Clinic</span><span>Appointment Booking</span><span>Patient Portal</span></div>
+            <h3>ClearMind Wellness Clinic</h3>
+            <p>HIPAA-aware clinic site with appointment scheduling, doctor profiles, and patient resource hub. Reduced phone calls by 60%.</p>
+            <div class="project-stats">
+              <div><span class="stat-num">-60%</span><span class="stat-label">Phone Calls</span></div>
+              <div><span class="stat-num">95+</span><span class="stat-label">PageSpeed</span></div>
+              <div><span class="stat-num">200+</span><span class="stat-label">Patients/mo</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card reveal group">
+          <div class="project-preview" style="background: linear-gradient(135deg, #1a1200 0%, #2d1f00 50%, #3d2b00 100%);">
+            <div class="project-browser">
+              <div class="pb-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+              <div class="pb-content shop">
+                <div class="shop-hero">
+                  <div class="shop-nav">
+                    <div class="sn-logo"></div>
+                    <div class="sn-links"><div></div><div></div><div></div></div>
+                    <div class="sn-cart"></div>
+                  </div>
+                  <div class="shop-grid">
+                    <div class="shop-item"><div class="si-img" style="background:#8d6e63"></div><div class="si-name"></div><div class="si-price"></div></div>
+                    <div class="shop-item"><div class="si-img" style="background:#a1887f"></div><div class="si-name"></div><div class="si-price"></div></div>
+                    <div class="shop-item"><div class="si-img" style="background:#795548"></div><div class="si-name"></div><div class="si-price"></div></div>
+                    <div class="shop-item"><div class="si-img" style="background:#6d4c41"></div><div class="si-name"></div><div class="si-price"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>Retail Shop</span><span>E-commerce</span><span>Inventory</span></div>
+            <h3>Roots & Craft Handmade Store</h3>
+            <p>Full e-commerce store for a handmade goods shop. 40+ products, order management, and integrated Stripe payments. Went from $0 to $8k/mo online revenue.</p>
+            <div class="project-stats">
+              <div><span class="stat-num">$8k</span><span class="stat-label">Monthly Revenue</span></div>
+              <div><span class="stat-num">40+</span><span class="stat-label">Products Listed</span></div>
+              <div><span class="stat-num">3.2%</span><span class="stat-label">Conv. Rate</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-14">
+        <a href="#contact" class="btn-primary text-white font-semibold px-8 py-4 rounded-full inline-block">Start Your Project →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="py-28 max-w-7xl mx-auto px-6">
+    <div class="section-header text-center mb-20">
+      <div class="label">How It Works</div>
+      <h2 class="section-title">From zero to live in<br /><span class="gradient-text">as little as 5 days</span></h2>
+    </div>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <h4>Discovery Call</h4>
+        <p>We chat about your business, goals, and what you need. 30 minutes, completely free.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">02</div>
+        <h4>Design & Proposal</h4>
+        <p>I send over a design concept, timeline, and fixed-price quote. No surprises.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">03</div>
+        <h4>Build & Review</h4>
+        <p>I build your site and share previews for feedback. You can request changes freely.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">04</div>
+        <h4>Launch & Handoff</h4>
+        <p>Site goes live. I handle domain, hosting, and give you a walkthrough of everything.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-28 bg-card border-y border-border">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+      <div class="reveal">
+        <div class="about-avatar-wrap">
+          <div class="about-avatar">
+            <div class="avatar-initials">S</div>
+          </div>
+          <div class="about-badge">
+            <span>🏆</span>
+            <div>
+              <div class="font-semibold text-sm">Top Rated</div>
+              <div class="text-white/50 text-xs">Freelancer 2024</div>
+            </div>
+          </div>
+          <div class="about-exp-badge">
+            <div class="exp-num">3+</div>
+            <div class="text-white/60 text-xs">Years Experience</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="label">About Me</div>
+        <h2 class="section-title mb-6">The developer behind<br /><span class="gradient-text">the screen</span></h2>
+        <p class="text-white/60 leading-relaxed mb-6">
+          I'm Sethu, a freelance web designer and developer specializing in helping local businesses establish a powerful online presence. I noticed that many great businesses — restaurants, clinics, salons, shops — were losing customers every day simply because they had no website or a outdated one.
+        </p>
+        <p class="text-white/60 leading-relaxed mb-10">
+          I built this service to fix that. Every website I deliver is fast, mobile-optimized, and designed with one goal: getting your business more customers. No fluff, no bloat — just results.
+        </p>
+        <div class="skills-grid">
+          <div class="skill-tag">HTML / CSS</div>
+          <div class="skill-tag">JavaScript</div>
+          <div class="skill-tag">React</div>
+          <div class="skill-tag">Next.js</div>
+          <div class="skill-tag">Tailwind CSS</div>
+          <div class="skill-tag">WordPress</div>
+          <div class="skill-tag">Shopify</div>
+          <div class="skill-tag">Figma</div>
+          <div class="skill-tag">SEO</div>
+          <div class="skill-tag">Stripe</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="py-28 max-w-7xl mx-auto px-6">
+    <div class="section-header text-center mb-20">
+      <div class="label">Client Reviews</div>
+      <h2 class="section-title">What business owners<br /><span class="gradient-text">are saying</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Sethu built our restaurant website from scratch in under a week. Our online reservations went from zero to 30+ per week. Best investment we've made for the business."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#e53935">MR</div>
+          <div>
+            <div class="reviewer-name">Marco Rossi</div>
+            <div class="reviewer-biz">Bella Cucina Restaurant</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Our salon now ranks #1 on Google for 'hair salon near me'. The booking system alone saves us hours every week. Sethu delivered exactly what he promised, on time."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#8e24aa">SC</div>
+          <div>
+            <div class="reviewer-name">Sophie Chen</div>
+            <div class="reviewer-biz">Lumière Beauty Studio</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Professional, fast, and genuinely cares about the outcome. Our patient portal reduced admin overhead significantly. The site looks amazing on every device."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#00897b">DK</div>
+          <div>
+            <div class="reviewer-name">Dr. Anya Kapoor</div>
+            <div class="reviewer-biz">ClearMind Wellness Clinic</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I went from selling only at farmers markets to having a full online shop. Sethu set everything up — products, payments, shipping. I made back the cost in the first week."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#f4511e">LM</div>
+          <div>
+            <div class="reviewer-name">Lisa Moreno</div>
+            <div class="reviewer-biz">Roots & Craft Handmade Store</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"We had an outdated site from 2012. Sethu rebuilt it completely — modern design, Google Maps integration, and it actually loads now. Phone inquiries doubled."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#1e88e5">TW</div>
+          <div>
+            <div class="reviewer-name">Tom Walsh</div>
+            <div class="reviewer-biz">Walsh & Sons Auto Repair</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Incredibly responsive and easy to work with. Explained everything in plain language, not tech jargon. Our gym membership sign-ups increased 40% after launch."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#43a047">JB</div>
+          <div>
+            <div class="reviewer-name">James Boateng</div>
+            <div class="reviewer-biz">Iron & Flex Gym</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-28 bg-card border-y border-border">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="section-header text-center mb-20">
+        <div class="label">Pricing</div>
+        <h2 class="section-title">Simple, transparent<br /><span class="gradient-text">flat-rate pricing</span></h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+        <div class="pricing-card reveal">
+          <div class="pc-name">Starter</div>
+          <div class="pc-price">$499</div>
+          <div class="pc-desc">Perfect for businesses that just need a solid online presence.</div>
+          <ul class="pc-features">
+            <li>✓ 5-page custom website</li>
+            <li>✓ Mobile-responsive design</li>
+            <li>✓ Contact form</li>
+            <li>✓ Google Maps integration</li>
+            <li>✓ Basic SEO setup</li>
+            <li>✓ 1 month free support</li>
+          </ul>
+          <a href="#contact" class="pc-btn outline">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured reveal">
+          <div class="pc-badge">Most Popular</div>
+          <div class="pc-name">Business</div>
+          <div class="pc-price">$999</div>
+          <div class="pc-desc">For businesses that want to grow with bookings and local SEO.</div>
+          <ul class="pc-features">
+            <li>✓ 10-page custom website</li>
+            <li>✓ Booking / reservation system</li>
+            <li>✓ Advanced local SEO</li>
+            <li>✓ Google Business setup</li>
+            <li>✓ Speed optimization</li>
+            <li>✓ Analytics dashboard</li>
+            <li>✓ 3 months free support</li>
+          </ul>
+          <a href="#contact" class="pc-btn primary">Get Started</a>
+        </div>
+
+        <div class="pricing-card reveal">
+          <div class="pc-name">E-commerce</div>
+          <div class="pc-price">$1,799</div>
+          <div class="pc-desc">Full online store with payments, inventory, and order management.</div>
+          <ul class="pc-features">
+            <li>✓ Full e-commerce store</li>
+            <li>✓ Unlimited products</li>
+            <li>✓ Stripe / PayPal setup</li>
+            <li>✓ Order management</li>
+            <li>✓ Inventory tracking</li>
+            <li>✓ Email notifications</li>
+            <li>✓ 6 months free support</li>
+          </ul>
+          <a href="#contact" class="pc-btn outline">Get Started</a>
+        </div>
+
+      </div>
+      <p class="text-center text-white/40 text-sm mt-10">All prices are one-time. No hidden fees. Hosting & domain not included but I'll help you set it up.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-28 max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-20 items-start">
+      <div class="reveal">
+        <div class="label">Get In Touch</div>
+        <h2 class="section-title mb-6">Ready to get your<br /><span class="gradient-text">business online?</span></h2>
+        <p class="text-white/60 leading-relaxed mb-10">
+          Fill out the form and I'll get back to you within 24 hours with ideas, timeline, and a free quote. No commitment needed.
+        </p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="ci-icon">📧</div>
+            <div>
+              <div class="text-white/50 text-xs mb-1">Email</div>
+              <div class="text-white font-medium">sethu@webcraft.dev</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📱</div>
+            <div>
+              <div class="text-white/50 text-xs mb-1">WhatsApp</div>
+              <div class="text-white font-medium">+1 (555) 234-5678</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">⏱</div>
+            <div>
+              <div class="text-white/50 text-xs mb-1">Response Time</div>
+              <div class="text-white font-medium">Within 24 hours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="contact-form" class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="John Smith" required />
+            </div>
+            <div class="form-group">
+              <label>Business Name</label>
+              <input type="text" placeholder="Smith's Bakery" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@smithsbakery.com" required />
+          </div>
+          <div class="form-group">
+            <label>Type of Business</label>
+            <select required>
+              <option value="" disabled selected>Select your industry</option>
+              <option>Restaurant / Café</option>
+              <option>Retail / Shop</option>
+              <option>Beauty / Salon</option>
+              <option>Health / Clinic</option>
+              <option>Fitness / Gym</option>
+              <option>Auto / Repair</option>
+              <option>Professional Services</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>What do you need?</label>
+            <textarea rows="4" placeholder="Tell me about your business and what you're looking for..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full text-white font-semibold py-4 rounded-xl text-base">
+            Send Message — It's Free
+          </button>
+          <p class="text-white/30 text-xs text-center mt-4">No spam, ever. I'll only contact you about your project.</p>
+        </form>
+        <div id="form-success" class="hidden text-center py-16">
+          <div class="text-5xl mb-4">🎉</div>
+          <h3 class="text-2xl font-display font-800 mb-2">Message Sent!</h3>
+          <p class="text-white/60">I'll get back to you within 24 hours with ideas and a free quote.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-border py-12">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="font-display text-xl font-800">
+        <span class="text-brand">S</span>ethu<span class="text-brand">.</span>
+      </div>
+      <p class="text-white/30 text-sm">© 2025 Sethu. Building the web, one local business at a time.</p>
+      <div class="flex gap-6 text-sm text-white/40">
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#work" class="hover:text-white transition-colors">Work</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
